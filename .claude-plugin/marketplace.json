@@ -1,5 +1,6 @@
 {
   "name": "socialpost-skills",
+  "description": "Free LinkedIn skills for B2B founders from SocialPost.ai, with the SocialPost connector.",
   "owner": {
     "name": "SocialPost.ai",
     "url": "https://socialpost.ai"
@@ -8,8 +9,8 @@
     {
       "name": "socialpost-skill-pack",
       "source": "./",
-      "description": "The complete LinkedIn pack for B2B founders: voice profile, 90-day strategy, content pillars and topic bank, presence audit, first-week starter kit, 30-day posting calendar, weekly queue refill, post creator, before-you-post review, objection-of-the-week posts, long-form repurposer, carousel scripter with visual briefs, a publisher that ships posts your AI already wrote, a visual pass over your queue, launch-week campaigns, manual engagement coach, a comments-to-pipeline lead harvest, and a monthly analytics review. Free, compliance-first, no automation.",
-      "version": "1.9.0"
+      "description": "LinkedIn skills for founders and owners of B2B firms, with the SocialPost connector included. Skills: voice profile, 90-day strategy, content pillars and topic bank, presence audit, first-week starter kit, 30-day posting calendar, weekly queue refill, post creator, before-you-post review, objection-of-the-week posts, long-form repurposer, carousel scripter with visual briefs, a publisher for posts you have already written, a visual pass over your queue, launch-week campaigns, manual engagement coach, a comments-to-pipeline lead harvest, and a monthly analytics review. Connect SocialPost and drafts land in your account, where nothing publishes until you approve. The skills are free and work without an account. No automation.",
+      "version": "1.10.0"
     }
   ]
 }
