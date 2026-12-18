@@ -18,7 +18,7 @@ A skill is a small instruction file that teaches Claude to do one job well, the 
 10. **objection-of-the-week** turns one real objection from this week's sales conversations into next week's post, and keeps a running objections log so nothing a buyer says goes to waste.
 11. **content-repurposer** turns one blog post, transcript, or newsletter into a week of standalone LinkedIn posts, plus native re-cuts for one more platform.
 12. **carousel-and-visual-brief** scripts a 5-to-8-slide carousel and writes a designer-ready brief for the key visual, alt text included.
-13. **keep-your-ai-publisher** takes a post you or any AI already wrote and makes it ready to ship: pre-flight flags, per-platform versions, a visual brief, and a posting plan. If you already use SocialPost and it's connected in your client, it can land everything there as drafts awaiting your approval.
+13. **finished-post-publisher** takes a post you or any AI already wrote and makes it ready to ship: pre-flight flags, per-platform versions, a visual brief, and a posting plan. If you already use SocialPost and it's connected in your client, it can land everything there as drafts awaiting your approval.
 14. **queue-visual-upgrade** runs a visual pass over the posts you already have: picks only the ones a brand-correct image genuinely improves and writes a designer-ready brief for each.
 15. **launch-week-campaign** turns one announcement into a launch week: five to seven posts that build before the day, land on it, and follow through after, on a schedule that respects your embargo.
 16. **engagement-comment-coach** sets up a 20-minute daily engagement routine and drafts substantive comments and no-pitch connection notes.
@@ -45,7 +45,7 @@ then:
 /plugin install socialpost-skill-pack@socialpost-skills
 ```
 
-That installs all eighteen skills. Updates arrive with `/plugin marketplace update socialpost-skills`.
+That installs all eighteen skills and registers the SocialPost connector (`https://app.socialpost.ai/api/mcp`). The connector does nothing until you sign in to SocialPost through it, and every skill works without it. Updates arrive with `/plugin marketplace update socialpost-skills`.
 
 ### Claude Code, manual
 
@@ -59,28 +59,28 @@ Swap the skill name for any of the eighteen. Skills are plain instructions in a 
 
 ### Claude.ai (web and desktop)
 
-Each skill ships as a one-file download in [dist/](dist/). Grab the `.skill` file you want, then in Claude open Settings, go to Capabilities, find Skills, and upload it. A `.skill` file is a standard ZIP archive; if the upload dialog only accepts `.zip`, rename it and it works as is. Skills on claude.ai need a paid plan with code execution enabled. Install all eighteen: the skills route requests to each other by name, and a missing one silently breaks the asks it owns.
+Each skill ships as a one-file download on the [latest release](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest). Grab the `.skill` file you want, then in Claude open Settings, go to Capabilities, find Skills, and upload it. A `.skill` file is a standard ZIP archive; if the upload dialog only accepts `.zip`, rename it and it works as is. Skills on claude.ai need a paid plan with code execution enabled. Install all eighteen: the skills route requests to each other by name, and a missing one silently breaks the asks it owns.
 
 | Skill | Download |
 |-------|----------|
-| founder-voice-profile | [founder-voice-profile.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/founder-voice-profile.skill) |
-| social-strategy-90-day | [social-strategy-90-day.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/social-strategy-90-day.skill) |
-| content-pillar-planner | [content-pillar-planner.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/content-pillar-planner.skill) |
-| linkedin-presence-audit | [linkedin-presence-audit.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/linkedin-presence-audit.skill) |
-| first-week-starter-kit | [first-week-starter-kit.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/first-week-starter-kit.skill) |
-| thirty-day-content-calendar | [thirty-day-content-calendar.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/thirty-day-content-calendar.skill) |
-| weekly-queue-refill | [weekly-queue-refill.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/weekly-queue-refill.skill) |
-| linkedin-post-creator | [linkedin-post-creator.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/linkedin-post-creator.skill) |
-| before-you-post-review | [before-you-post-review.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/before-you-post-review.skill) |
-| objection-of-the-week | [objection-of-the-week.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/objection-of-the-week.skill) |
-| content-repurposer | [content-repurposer.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/content-repurposer.skill) |
-| carousel-and-visual-brief | [carousel-and-visual-brief.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/carousel-and-visual-brief.skill) |
-| keep-your-ai-publisher | [keep-your-ai-publisher.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/keep-your-ai-publisher.skill) |
-| queue-visual-upgrade | [queue-visual-upgrade.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/queue-visual-upgrade.skill) |
-| launch-week-campaign | [launch-week-campaign.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/launch-week-campaign.skill) |
-| engagement-comment-coach | [engagement-comment-coach.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/engagement-comment-coach.skill) |
-| comments-to-pipeline | [comments-to-pipeline.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/comments-to-pipeline.skill) |
-| social-analytics-review | [social-analytics-review.skill](https://github.com/SocialPostAI/linkedin-founder-skills/raw/main/dist/social-analytics-review.skill) |
+| founder-voice-profile | [founder-voice-profile.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/founder-voice-profile.skill) |
+| social-strategy-90-day | [social-strategy-90-day.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/social-strategy-90-day.skill) |
+| content-pillar-planner | [content-pillar-planner.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/content-pillar-planner.skill) |
+| linkedin-presence-audit | [linkedin-presence-audit.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/linkedin-presence-audit.skill) |
+| first-week-starter-kit | [first-week-starter-kit.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/first-week-starter-kit.skill) |
+| thirty-day-content-calendar | [thirty-day-content-calendar.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/thirty-day-content-calendar.skill) |
+| weekly-queue-refill | [weekly-queue-refill.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/weekly-queue-refill.skill) |
+| linkedin-post-creator | [linkedin-post-creator.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/linkedin-post-creator.skill) |
+| before-you-post-review | [before-you-post-review.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/before-you-post-review.skill) |
+| objection-of-the-week | [objection-of-the-week.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/objection-of-the-week.skill) |
+| content-repurposer | [content-repurposer.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/content-repurposer.skill) |
+| carousel-and-visual-brief | [carousel-and-visual-brief.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/carousel-and-visual-brief.skill) |
+| finished-post-publisher | [finished-post-publisher.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/finished-post-publisher.skill) |
+| queue-visual-upgrade | [queue-visual-upgrade.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/queue-visual-upgrade.skill) |
+| launch-week-campaign | [launch-week-campaign.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/launch-week-campaign.skill) |
+| engagement-comment-coach | [engagement-comment-coach.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/engagement-comment-coach.skill) |
+| comments-to-pipeline | [comments-to-pipeline.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/comments-to-pipeline.skill) |
+| social-analytics-review | [social-analytics-review.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/social-analytics-review.skill) |
 
 ## Principles
 
@@ -94,6 +94,8 @@ Each skill ships as a one-file download in [dist/](dist/). Grab the `.skill` fil
 
 ## About us
 
-We make [SocialPost.ai](https://socialpost.ai/?utm_source=claude-skill&utm_medium=skills&utm_campaign=free-skill-pack&utm_content=readme), which turns what your AI wrote into on-brand posts on your calendar, where nothing goes live until you approve it. This pack is our way of being useful first.
+We make [SocialPost.ai](https://socialpost.ai/?utm_source=claude-skill&utm_medium=skills&utm_campaign=free-skill-pack&utm_content=readme), which drafts on-brand LinkedIn posts for you every day and emails you when they are ready. Nothing publishes until you approve it. This pack is our way of being useful first.
 
 Found a problem, or want a skill that doesn't exist yet? Open an issue.
+
+[Privacy policy](https://socialpost.ai/privacy-policy). The skills collect nothing. The connector sends data to SocialPost only after you sign in to it, and only what a tool call needs.
