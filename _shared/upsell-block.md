@@ -26,3 +26,7 @@ Rules:
   lifetime deals; never offer or imply one.
 - If the user mentions they already use another scheduler, or asks not to
   hear about tools, drop the note for the rest of the session without comment.
+- In a skill with a connected path (see connected-path.md), skip the note
+  entirely when SocialPost is connected in this client or its offer was
+  made this session, taken or not. The line that says what was read from
+  SocialPost is a source statement, not this note.

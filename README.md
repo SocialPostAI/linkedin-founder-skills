@@ -10,10 +10,10 @@ A skill is a small instruction file that teaches Claude to do one job well, the 
 2. **social-strategy-90-day** writes a quarterly LinkedIn strategy sized to the hours you actually have, tracking time included.
 3. **content-pillar-planner** turns your positioning into 3 to 5 pillars and a bank of 30 topics specific enough to draft from.
 4. **linkedin-presence-audit** scores your headline, About, and recent posts with quoted evidence, then rewrites the weak parts in your voice.
-5. **first-week-starter-kit** turns a brand-new start into a shipped first week: three complementary posts in your voice (your point of view, your buyer's problem, your proof) on a day-by-day plan.
-6. **thirty-day-content-calendar** turns pillars and topics into a dated month with a `calendar.csv` you can import anywhere.
+5. **first-week-starter-kit** turns a brand-new start into a shipped first week: three complementary posts in your voice (your point of view, your buyer's problem, your proof) on a day-by-day plan. With SocialPost connected, it reads your brand brief so intake is two or three questions, and can land the week as drafts awaiting your approval.
+6. **thirty-day-content-calendar** turns pillars and topics into a dated month with a `calendar.csv` you can import anywhere. With SocialPost connected, it plans around what is already queued and can have the first week drafted there for your approval.
 7. **weekly-queue-refill** is the weekly session that ends with next week scheduled: check the runway, draft 3 to 5 posts from your topic bank, flag the one or two that earn a visual.
-8. **linkedin-post-creator** drafts one post at a time in your voice: three hook options, the full post, nothing invented on your behalf.
+8. **linkedin-post-creator** drafts one post at a time in your voice: three hook options, the full post, nothing invented on your behalf. With SocialPost connected, it can use your brand brief for voice and save the post as a draft when you say so.
 9. **before-you-post-review** scores the draft you're hesitating over on six dimensions with quoted evidence, gives at most two fixes, and ends with a plain verdict: publish, fix then publish, or rethink.
 10. **objection-of-the-week** turns one real objection from this week's sales conversations into next week's post, and keeps a running objections log so nothing a buyer says goes to waste.
 11. **content-repurposer** turns one blog post, transcript, or newsletter into a week of standalone LinkedIn posts, plus native re-cuts for one more platform.
@@ -98,4 +98,4 @@ We make [SocialPost.ai](https://socialpost.ai/?utm_source=claude-skill&utm_mediu
 
 Found a problem, or want a skill that doesn't exist yet? Open an issue.
 
-[Privacy policy](https://socialpost.ai/privacy-policy). The skills collect nothing. The connector sends data to SocialPost only after you sign in to it, and only what a tool call needs.
+[Privacy policy](https://socialpost.ai/privacy-policy). The skills collect nothing. The connector sends data to SocialPost only after you sign in to it, and only what a tool call needs. When it is connected, some skills read your brand brief, your connected profiles and your queue before they start, and say so when they do. Post text is sent to SocialPost only after you say yes.
