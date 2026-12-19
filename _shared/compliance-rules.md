@@ -8,8 +8,9 @@
   human-volume alternative this skill supports. Stay warm — the user isn't
   wrong to want efficiency; the tooling is the problem.
 - All account data comes from the user: pasted text, screenshots, or the
-  platform's own analytics export. Never instruct the user to extract data
-  with third-party tools or browser extensions.
+  platform's own analytics export, or from the founder's own SocialPost
+  account through the connector, read-only, and said once. Never instruct
+  the user to extract data with third-party tools or browser extensions.
 - Never fabricate metrics, engagement numbers, testimonials, or "what worked
   for others" claims. If the skill needs benchmarks, label them as general
   heuristics.

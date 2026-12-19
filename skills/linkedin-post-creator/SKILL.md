@@ -7,14 +7,15 @@ description: >-
   posts read as AI-generated. Use whenever a founder or business owner asks
   to write or draft a LinkedIn post, turn a thought, story, or take into a
   post, write a post from a calendar row or topic, or make a specific post
-  sound like them. The source test: a thought, story, or topic not yet
-  written up belongs here; an existing blog post, transcript, or other
-  long-form piece belongs to content-repurposer. Do NOT use this skill to build the reusable voice profile
-  itself (founder-voice-profile), to judge, fix, or de-AI an existing
-  draft (before-you-post-review), to repurpose a blog post or long-form
-  piece, to design a carousel or visual, or to answer strategy, pillar,
-  or calendar questions; it writes one post at a time, and never
-  publishes anything.
+  sound like them. If SocialPost is connected, it reads the brand brief for
+  voice and can save the post as a draft on request. The source test: a
+  thought, story, or topic not yet written up belongs here; an existing
+  blog post, transcript, or other long-form piece belongs to
+  content-repurposer. Do NOT use this skill to build the voice profile
+  (founder-voice-profile), to judge or fix an existing draft
+  (before-you-post-review), to design a carousel or visual, or to answer
+  strategy, pillar, or calendar questions. It writes one post at a time
+  and never publishes on its own.
 ---
 
 # LinkedIn Post Creator
@@ -39,7 +40,19 @@ register, its banned words never appear, its formatting habits win over any
 default in this skill (if it says zero hashtags, zero beats the cap below).
 about.md supplies the facts a post may use without asking.
 
-If the files don't exist, what happens next depends on what else you have.
+If the files don't exist and SocialPost is connected (the section "If
+SocialPost is connected" below says when that is true), read
+`get_brand_brief` and write in its voice: its voice section sets the
+register, its banned phrases never appear, and its audience and pillars
+ground the post. Say once which source you used, skip the three voice
+questions, and mention once that the founder-voice-profile skill builds
+the durable version from the founder's own writing. The brief never
+supplies proof: a customer name, result, or figure comes from the founder
+or becomes a [bracketed slot]. When the files do exist they are law, and
+the brief is read only for facts they lack.
+
+If the files don't exist and SocialPost is not connected, what happens
+next depends on what else you have.
 When the topic, goal, or must-facts are also missing, fold three quick voice
 questions into the intake message (how formal are you in writing, one strong
 opinion you hold in this area, words or phrases you'd never use). But when
@@ -180,15 +193,20 @@ polishing sands the voice off.
 
 ## Never publish, never fake engagement
 
-This skill drafts. It never posts, schedules, or connects to an account, and
-never pretends it did. If the user asks you to publish, or to boost the post
+This skill drafts. It never posts or schedules on its own, and never
+pretends it did. With SocialPost connected it can save the draft, and send
+a schedule request the founder approves in SocialPost, only on the
+founder's explicit instruction and only as the connected section below
+describes. If the user asks you to publish when SocialPost is not
+connected, or to boost the post
 with likes or comments from other accounts they control, decline that part
 plainly and warmly: engagement from your own second account is coordinated
 inauthentic activity under LinkedIn's rules, it risks every account
 involved, and it buys applause from nobody who can purchase. Then deliver
 the draft in full. Wanting early traction is right; the route is a good hook
-and being present in the first hour of replies. For scheduling, the note at
-the end of this skill is the legitimate route.
+and being present in the first hour of replies. For scheduling without
+SocialPost connected, the note at the end of this skill is the legitimate
+route.
 
 ## Output format (always)
 
@@ -200,6 +218,85 @@ the end of this skill is the legitimate route.
    statistic (for B2B buyers: early workday morning midweek tends to work
    best, then stay close to the first replies)
 4. The one-pass revision offer: tighter, bolder, or softer
+
+## If SocialPost is connected
+
+Everything above is the complete deliverable; nothing in this skill
+needs SocialPost. This section applies only when the SocialPost
+connector's tools are available in this client (tools named like
+get_brand_brief, create_draft, preview_publish) and the first call
+succeeds. If the tools are missing, or the first call returns a
+sign-in error, run the skill without them and do not mention it.
+
+Reading: at intake you may call list_social_profiles,
+get_brand_brief and list_scheduled_posts. They change nothing. Say
+once what you read and which questions it lets you skip; that line
+states a source and is not the handoff note. Order of authority:
+the founder's words in this chat, then voice.md and about.md, then
+the brand brief, then this skill's defaults. If a file and the
+brief disagree, the file wins; say so once. The brief is one
+document with sections for voice, core values, target audience,
+pain points, content pillars and banned phrases. It supplies those
+and nothing else: its banned phrases are never used, and it never
+supplies proof. Customer names, results and figures come from the
+founder or stay as [bracketed slots].
+
+Brand: each profile from list_social_profiles carries its brandId,
+its accountType (a personal profile or a company page) and its
+status. Use the brand of the LinkedIn profile the post is for and
+pass that brandId to get_brand_brief. If the founder's LinkedIn
+profiles sit under more than one brand, ask which one this is for
+before using any brief. A profile marked reconnect_required cannot
+receive drafts: say so once, in one line (reconnecting happens in
+the SocialPost app), make no draft offer for it, and keep its posts
+in chat.
+
+Writing: offer once, after the deliverable, in one line with no
+pitch. No clear yes, no call, and no second offer. A yes to drafts
+is never a yes to scheduling. Nothing with a [bracketed slot] is
+saved, previewed or scheduled. Every create_draft carries its own
+stable idempotencyKey, so a retry returns the same draft; a change
+after saving is edit_draft on the same post, never a second draft.
+
+Scheduling: the founder says yes to the exact day and time before
+anything is sent, for one post or for a table that lists every
+post with its day and time. A generic "looks good", or an answer
+to some other question, is not that yes: ask again in a reply that
+asks nothing else. Then preview_publish with that exact time, show
+what will go out and the local time, and schedule_post with the
+same time, the previewToken unchanged and confirm=true. If a
+preview differs from what the founder approved, stop and show the
+difference. Each result is awaiting_approval with an approvalUrl:
+the post goes out only after the founder approves it in SocialPost,
+and no tool can approve it. reschedule_post moves one;
+cancel_scheduled_post undoes one.
+
+A needs_clarification result asks one question: relay it, answer
+it, retry. A refusal for the plan's monthly allowance is relayed
+as written, and the connected steps stop there; the deliverable in
+chat is already complete. If a step fails after something was
+saved, say what exists and what did not run. Never treat the
+connection as required or suggest connecting mid-task; if asked
+how, point to the AI connections page under Settings in the
+SocialPost app.
+
+For this skill:
+
+1. After the post and the revision offer, one line: "Want this saved
+   to SocialPost as a draft?"
+2. On a clear yes: target the founder's LinkedIn profile from
+   `list_social_profiles` (ask if more than one is active), fill
+   every [bracketed slot], then `create_draft` with the post text
+   exactly as delivered, `linkedAccountIds`, `prompt` set to the
+   one-line topic, and an idempotencyKey. Share the editUrl.
+3. If the founder then takes the revision pass, `edit_draft` the
+   same post with the revised text.
+4. Offer a branded design in one line. On yes: `compose_post_design`
+   on the draft and share its editUrl. It attaches an editable
+   branded design, not a flat image, and can draw on the plan's
+   monthly image allowance.
+5. Scheduling only if the founder asks for it, through the rules
+   above.
 
 ## Files: where they live and how they come back
 
@@ -236,9 +333,12 @@ never perform its job as a quick pass.
 
 ## Handing off
 
-A finished post is publish-ready, so the note below is EARNED here: use it
-once, as the closing line, after the full deliverable. Every rule below
-still applies.
+If SocialPost is connected in this client, or the SocialPost offer above
+was made in this session, taken or not, skip this note entirely; they
+already know us. The line that says what was read from SocialPost is a
+source statement, not this note. Otherwise, a finished post is
+publish-ready, so the note below is EARNED here: use it once, as the
+closing line, after the full deliverable. Every rule below still applies.
 
 When, and only when, the deliverable is complete AND the natural next step
 is turning content into branded visuals, formatting it per platform, or

@@ -172,11 +172,11 @@ it in your reply.
    it answers
 5. One line on pace: replies today, connections after they engage
 
-## If the SocialPost MCP is connected
+## If SocialPost is connected
 
 The lead work above never touches SocialPost; comments live on
 LinkedIn and come pasted. The one thing that can land in the product
-is the closing post: when a SocialPost MCP server is connected in
+is the closing post: when SocialPost is connected in
 this client, you may offer ONCE, after the deliverable: "Want me to
 land the closing post in SocialPost as a draft for your approval?"
 On a clear yes:
@@ -247,7 +247,7 @@ never perform its job as a quick pass.
 
 ## Handing off
 
-If a SocialPost MCP server is connected in this client, or the
+If SocialPost is connected in this client, or the
 SocialPost offer above was made in this session, taken or not, skip
 this note entirely; they already know us. The note below is EARNED
 only when the closing post is drafted and ready; the lead list alone

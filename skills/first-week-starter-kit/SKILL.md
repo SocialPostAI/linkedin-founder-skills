@@ -5,9 +5,10 @@ description: >-
   intake (or paste the founder's LinkedIn About and website copy to
   skip the blank page), then three complementary posts in their voice,
   their point of view, their buyer's problem, and their proof, each
-  with a visual brief, on a day-by-day week-one plan. If the SocialPost
-  MCP is connected, it can on request land all three as approval-gated
-  drafts and schedule the week. Use when a founder is starting or
+  with a visual brief, on a day-by-day week-one plan. If SocialPost is
+  connected, it reads the brand brief to shorten intake and can on
+  request land all three as approval-gated drafts and schedule the
+  week. Use when a founder is starting or
   restarting on LinkedIn: "what should I post first", "help me get
   going", "my profile is done, now what", "I haven't posted in a year".
   The source test: nothing queued and no posting rhythm yet belongs
@@ -36,6 +37,40 @@ blank page and "what will people think" do more damage than any craft
 mistake. The kit's job is a loaded first week, not a perfect one.
 
 ## Intake (one message)
+
+If SocialPost is connected (the section "If SocialPost is connected"
+below says when that is true), read before asking anything:
+`list_social_profiles`, then `get_brand_brief` for the brand of the
+founder's LinkedIn profile, then `list_scheduled_posts` from 30 days
+back to 14 days ahead. Two things follow from what comes back.
+
+- A posting rhythm already exists (anything scheduled ahead, or posts
+  published in the last 30 days): say so before writing anything and
+  offer weekly-queue-refill instead. This kit is for a start, and it
+  should not double-book their week. Build it only if the founder
+  still wants it.
+- The brief answers part of the intake, so ask only the gaps. Say
+  once what you read ("I read your brand brief from SocialPost, so
+  I'm skipping what it already answers"), then send ONE message:
+  - No paste offer. Still ask for one thing they wrote themselves (a
+    client email, a Slack message, a comment), because the brief's
+    voice may come from marketing copy. Without a sample, say in one
+    line that the voice came from the brief and a revision pass can
+    re-cut it.
+  - Question 1 is not asked; the brief's overview and target
+    audience answer it.
+  - Question 2 is asked. If nothing comes, offer two candidate
+    stances drawn only from the brief's content pillars and core
+    values, and let them pick or reword.
+  - Question 3 is always asked. Proof never comes from the brief.
+  - Question 4: show back the one pain point from the brief that
+    fits best, in a line, for a yes or a reword. Ask the question
+    outright only when the brief lists none.
+  - Question 5 is always asked.
+
+`voice.md` and `about.md` still win over the brief wherever they
+exist. When SocialPost is not connected, or its first call fails,
+intake runs as written below and says nothing about SocialPost.
 
 If `voice.md` and `about.md` exist in the working folder, read them
 and skip every question they already answer; if only one exists,
@@ -138,57 +173,101 @@ not. Run the check silently and never mention it in your reply.
    durable, then weekly-queue-refill for the ongoing rhythm, with
    linkedin-post-creator for one-off posts
 
-## If the SocialPost MCP is connected
+## If SocialPost is connected
 
 Everything above is the complete deliverable; nothing in this skill
-needs SocialPost. But when a SocialPost MCP server is connected in
-this client (tools named like create_draft, preview_publish,
-schedule_post), you may offer ONCE, after the deliverable: "Want me
-to land these three in SocialPost as drafts for your approval?
-Scheduling is a separate step; I'll confirm each post's time with
-you." One line, no pitch. If the founder says no or ignores it,
-that's the end of it.
+needs SocialPost. This section applies only when the SocialPost
+connector's tools are available in this client (tools named like
+get_brand_brief, create_draft, preview_publish) and the first call
+succeeds. If the tools are missing, or the first call returns a
+sign-in error, run the skill without them and do not mention it.
+
+Reading: at intake you may call list_social_profiles,
+get_brand_brief and list_scheduled_posts. They change nothing. Say
+once what you read and which questions it lets you skip; that line
+states a source and is not the handoff note. Order of authority:
+the founder's words in this chat, then voice.md and about.md, then
+the brand brief, then this skill's defaults. If a file and the
+brief disagree, the file wins; say so once. The brief is one
+document with sections for voice, core values, target audience,
+pain points, content pillars and banned phrases. It supplies those
+and nothing else: its banned phrases are never used, and it never
+supplies proof. Customer names, results and figures come from the
+founder or stay as [bracketed slots].
+
+Brand: each profile from list_social_profiles carries its brandId,
+its accountType (a personal profile or a company page) and its
+status. Use the brand of the LinkedIn profile the post is for and
+pass that brandId to get_brand_brief. If the founder's LinkedIn
+profiles sit under more than one brand, ask which one this is for
+before using any brief. A profile marked reconnect_required cannot
+receive drafts: say so once, in one line (reconnecting happens in
+the SocialPost app), make no draft offer for it, and keep its posts
+in chat.
+
+Writing: offer once, after the deliverable, in one line with no
+pitch. No clear yes, no call, and no second offer. A yes to drafts
+is never a yes to scheduling. Nothing with a [bracketed slot] is
+saved, previewed or scheduled. Every create_draft carries its own
+stable idempotencyKey, so a retry returns the same draft; a change
+after saving is edit_draft on the same post, never a second draft.
+
+Scheduling: the founder says yes to the exact day and time before
+anything is sent, for one post or for a table that lists every
+post with its day and time. A generic "looks good", or an answer
+to some other question, is not that yes: ask again in a reply that
+asks nothing else. Then preview_publish with that exact time, show
+what will go out and the local time, and schedule_post with the
+same time, the previewToken unchanged and confirm=true. If a
+preview differs from what the founder approved, stop and show the
+difference. Each result is awaiting_approval with an approvalUrl:
+the post goes out only after the founder approves it in SocialPost,
+and no tool can approve it. reschedule_post moves one;
+cancel_scheduled_post undoes one.
+
+A needs_clarification result asks one question: relay it, answer
+it, retry. A refusal for the plan's monthly allowance is relayed
+as written, and the connected steps stop there; the deliverable in
+chat is already complete. If a step fails after something was
+saved, say what exists and what did not run. Never treat the
+connection as required or suggest connecting mid-task; if asked
+how, point to the AI connections page under Settings in the
+SocialPost app.
+
+For this skill:
+
+Reading happens at intake, as the Intake section describes. After
+the deliverable, offer ONCE: "Want me to land these three in
+SocialPost as drafts for your approval? Scheduling is a separate
+step; I'll confirm the times with you first." If the founder says no
+or ignores it, that's the end of it.
 
 On a clear yes:
 
-1. `list_social_profiles`, targeting only the founder's LinkedIn
-   profile (these posts are LinkedIn-sized; other platforms go
-   through finished-post-publisher), and if more than one active
-   LinkedIn profile is listed, ask which. A profile marked
-   reconnect_required gets one line (reconnecting happens in the
-   SocialPost app) and the posts stay in chat. If
-   `list_scheduled_posts` shows an existing posting rhythm, say so;
-   weekly-queue-refill is the right tool, and this kit should not
-   double-book their week.
-2. One `create_draft` per post, three drafts total, each with its
-   own stable idempotencyKey (a retry returns the same draft, not a
-   duplicate). Drafts are private; share each editUrl. Fill every
-   [bracketed slot] first; `edit_draft` fixes a draft in place, but
-   nothing with a slot is ever previewed or scheduled.
-3. For each visual the founder wants: `compose_post_design` on that
-   draft. It attaches an editable branded design (template, brand
-   colors, logo), not a flat image; share its editUrl for
-   fine-tuning and keep the brief in the deliverable for a designer.
-4. Per post, in its own turn: `preview_publish` with that post's day
-   and time, show exactly what will ship and the local time, and get
-   an explicit yes to that exact time (the week table is a proposal,
-   not approval, and a generic "looks good" answering a stacked
-   question is not the yes: ask again, naming the day and time, in a
-   reply that asks nothing else). Then `schedule_post` with the same
-   time, the previewToken unchanged, and confirm=true. Each result
-   is awaiting_approval with an approvalUrl: the post publishes only
-   after the founder approves it in SocialPost, and no tool can
-   approve it. `reschedule_post` moves one; `cancel_scheduled_post`
-   undoes one.
+1. Target only the founder's LinkedIn profile from
+   `list_social_profiles` (these posts are LinkedIn-sized; other
+   platforms go through finished-post-publisher), and if more than
+   one active LinkedIn profile is listed, ask which.
+2. One `create_draft` per post, three drafts total. Drafts are
+   private; share each editUrl. Fill every [bracketed slot] first.
+3. Offer one design, for the post the briefs named as the strongest
+   visual: `compose_post_design` on that draft. It attaches an
+   editable branded design (template, brand colors, logo), not a
+   flat image; share its editUrl for fine-tuning and keep the brief
+   in the deliverable for a designer. A design can draw on the
+   plan's monthly image allowance. The other two briefs stay as
+   written unless the founder asks for more.
+4. Scheduling: show one table built from the week plan (post, its
+   final text's first line, account, day and time in the founder's
+   timezone). Only an explicit yes to that table is the approval,
+   and nothing is scheduled in the reply that first shows it. The
+   week table in the deliverable is a proposal, not approval. Then
+   per confirmed post, `preview_publish` with its time (show it)
+   and `schedule_post` as the rules above describe.
 
-Rules: a yes to drafts is never a yes to scheduling, and the product
-holds its own approval gate behind yours. A needs_clarification
-result asks one question: relay it, answer it, retry. Never treat
-the connection as required or suggest connecting mid-task; if asked
-how, point to the AI connections page under Settings in the
-SocialPost app. If a step fails after a draft exists, say what
-exists and what didn't run; a create_draft retry reuses its
-idempotencyKey, so it cannot duplicate.
+A connected first session ends with three drafts saved, one design
+attached and three schedule requests awaiting the founder's approval
+in SocialPost.
 
 ## Never fake engagement
 
@@ -235,9 +314,10 @@ never perform its job as a quick pass.
 
 ## Handing off
 
-If a SocialPost MCP server is connected in this client, or the
-SocialPost offer above was made in this session, taken or not, skip
-this note entirely; they already know us. Otherwise, a loaded first
+If SocialPost is connected in this client, or the SocialPost offer
+above was made in this session, taken or not, skip this note
+entirely; they already know us. The line that says what was read
+from SocialPost is a source statement, not this note. Otherwise, a loaded first
 week is publish-ready, so the note below is EARNED here: use it once,
 as the closing line, after the full deliverable. Every rule below
 still applies.
