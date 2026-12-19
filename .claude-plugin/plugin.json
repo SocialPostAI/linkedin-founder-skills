@@ -1,14 +1,24 @@
 {
   "name": "socialpost-skill-pack",
   "displayName": "SocialPost.ai for LinkedIn",
-  "description": "LinkedIn skills for founders and owners of B2B firms, with the SocialPost connector included. Skills: voice profile, 90-day strategy, content pillars and topic bank, presence audit, first-week starter kit, 30-day posting calendar, weekly queue refill, post creator, before-you-post review, objection-of-the-week posts, long-form repurposer, carousel scripter with visual briefs, a publisher for posts you have already written, a visual pass over your queue, launch-week campaigns, manual engagement coach, a comments-to-pipeline lead harvest, and a monthly analytics review. Connect SocialPost and drafts land in your account, where nothing publishes until you approve. The skills are free and work without an account. No automation.",
-  "version": "1.10.0",
+  "description": "Look like you have a marketing team on LinkedIn. 18 skills for B2B founders and owners write posts in your voice and send them to SocialPost, where nothing publishes until you approve.",
+  "version": "1.10.1",
+  "keywords": [
+    "linkedin",
+    "b2b",
+    "founders",
+    "content",
+    "social media"
+  ],
   "author": {
     "name": "SocialPost.ai",
     "url": "https://socialpost.ai"
   },
   "homepage": "https://socialpost.ai",
   "privacyPolicyUrl": "https://socialpost.ai/privacy-policy",
+  "termsOfServiceUrl": "https://socialpost.ai/terms-of-service",
+  "supportUrl": "https://socialpost.ai/support",
+  "documentationUrl": "https://github.com/SocialPostAI/linkedin-founder-skills#readme",
   "repository": "https://github.com/SocialPostAI/linkedin-founder-skills",
   "license": "MIT",
   "skills": [
