@@ -147,10 +147,9 @@ Essay transitions: "In conclusion", "To summarize", "Furthermore",
 "Moreover", "Additionally", "Consequently", "That being said", "It goes
 without saying".
 
-Filler openers: "In today's [anything]", "As we move forward", "It's no
-secret that", "In the ever evolving world of", "It's worth noting that",
-"Needless to say", "In this day and age", or any opener that could start
-anyone's post.
+Filler openers: "In today's [anything]", "As we move forward", "In the
+ever evolving world of", "It's worth noting that", "Needless to say", "In
+this day and age", or any opener that could start anyone's post.
 
 AI/marketing fluff: "Excited to share", "Thrilled to announce", "I'm
 humbled", "It's been an incredible journey", "I'm passionate about", "Let's
