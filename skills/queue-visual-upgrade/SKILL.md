@@ -145,8 +145,7 @@ each before starting the next:
 
 Rules: composing is per post, each behind the founder's approval.
 Never treat the connection as required or suggest connecting
-mid-task; if asked how, point to the AI connections page under
-Settings in the SocialPost app. A missing tool or an error means the
+mid-task; if asked how, point to the AI connections page in the SocialPost app. A missing tool or an error means the
 briefs are the deliverable, with one line saying which step didn't
 run.
 
@@ -154,7 +153,7 @@ run.
 
 The working folder is wherever this client keeps files. In clients
 with a separate outputs folder (claude.ai), save files there and
-present each saved file so the founder can download it: a file
+present each saved file so the founder can keep it: a file
 written but never surfaced is lost when the session ends. When the
 folder isn't visible to the founder or isn't writable, print the
 full file contents in a fenced block instead of only saving. And

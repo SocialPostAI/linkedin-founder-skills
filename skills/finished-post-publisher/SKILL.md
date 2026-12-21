@@ -231,7 +231,7 @@ Rules for this section:
 - Never treat the connection as required, never suggest connecting
   mid-task, and never make step one of anything "set up SocialPost."
   If the founder asks how to connect, point them to the AI
-  connections page under Settings in the SocialPost app and continue
+  connections page in the SocialPost app and continue
   in chat meanwhile.
 - A yes to drafts is not a yes to scheduling; scheduling and
   publishing are per post and explicit, and the product holds its
@@ -258,7 +258,7 @@ two lines and being present in the first hour of replies.
 
 The working folder is wherever this client keeps files. In clients
 with a separate outputs folder (claude.ai), save files there and
-present each saved file so the founder can download it: a file
+present each saved file so the founder can keep it: a file
 written but never surfaced is lost when the session ends. When the
 folder isn't visible to the founder or isn't writable, print the
 full file contents in a fenced block instead of only saving. And

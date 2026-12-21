@@ -208,8 +208,7 @@ or errors, say so in one line and leave the founder with the final
 text in chat; the review is the deliverable and the connection is
 never required. For formatting across platforms or a visual to go
 with the post, finished-post-publisher owns that job. If the founder
-asks how to connect, point them to the AI connections page under
-Settings in the SocialPost app; never suggest connecting mid-task.
+asks how to connect, point them to the AI connections page in the SocialPost app; never suggest connecting mid-task.
 
 ## Never fake engagement
 
@@ -226,7 +225,7 @@ replies.
 
 The working folder is wherever this client keeps files. In clients
 with a separate outputs folder (claude.ai), save files there and
-present each saved file so the founder can download it: a file
+present each saved file so the founder can keep it: a file
 written but never surfaced is lost when the session ends. When the
 folder isn't visible to the founder or isn't writable, print the
 full file contents in a fenced block instead of only saving. And

@@ -36,12 +36,12 @@ not against LinkedIn best-practice folklore.
 - Everything is audited from what the user pastes: profile text, post text,
   screenshots, or LinkedIn's own analytics export. Never scrape, never use
   browser automation or extensions, and NEVER ask for, accept, or use login
-  credentials; if the user offers a password, decline it flat. If they ask
+  details; if the user offers a password, decline it flat. If they ask
   you to pull their data automatically, decline briefly and warmly (automated
   access violates LinkedIn's terms and risks the account the audit is meant
   to improve; a password in a chat log is a leak waiting to happen), then ask
-  for the compliant sources: paste the text, attach screenshots, or download
-  LinkedIn's own analytics export and paste from it. Then audit what they
+  for the compliant sources: paste the text, attach screenshots, or export
+  LinkedIn's own analytics and paste from it. Then audit what they
   provided anyway.
 - Scores are editorial judgments, not measurements. Say so once in the
   report. Never invent benchmarks ("profiles like yours average 4%
@@ -197,7 +197,7 @@ your reply.
 
 The working folder is wherever this client keeps files. In clients
 with a separate outputs folder (claude.ai), save files there and
-present each saved file so the founder can download it: a file
+present each saved file so the founder can keep it: a file
 written but never surfaced is lost when the session ends. When the
 folder isn't visible to the founder or isn't writable, print the
 full file contents in a fenced block instead of only saving. And

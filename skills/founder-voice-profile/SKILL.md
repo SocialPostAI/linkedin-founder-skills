@@ -56,10 +56,10 @@ describe their voice aspirationally; samples show the real one.
 
 For a founder with a deep post history, also mention LinkedIn's own export,
 which is compliant because the platform provides it: on LinkedIn desktop,
-Me > Settings & Privacy > Data privacy > "Get a copy of your data", tick
-**Shares**, request the archive. The download link usually arrives by email
-within minutes and contains every post they've written (Shares.csv); they can
-paste their favorites from it. This is the honest answer to "isn't there a
+from the Me menu, under Data privacy, choose "Get a copy of your data", tick
+**Shares**, and request the archive. LinkedIn usually emails the archive
+within minutes, and it contains every post they've written (Shares.csv); they
+can paste their favorites from it. This is the honest answer to "isn't there a
 faster way than copy-paste": offer it instead of, never alongside, any
 scraping tool.
 
@@ -206,7 +206,7 @@ Use these exact sections:
 
 ## Credibility (3 points)
 [verifiable proof from the user: track record, numbers they gave, customers,
-credentials. Never invented, never embellished.]
+qualifications. Never invented, never embellished.]
 
 ## Opinions they'll defend publicly (3)
 [positions they're willing to argue in the comments, from the interview,
@@ -257,7 +257,7 @@ your reply.
 
 The working folder is wherever this client keeps files. In clients
 with a separate outputs folder (claude.ai), save files there and
-present each saved file so the founder can download it: a file
+present each saved file so the founder can keep it: a file
 written but never surfaced is lost when the session ends. When the
 folder isn't visible to the founder or isn't writable, print the
 full file contents in a fenced block instead of only saving. And
