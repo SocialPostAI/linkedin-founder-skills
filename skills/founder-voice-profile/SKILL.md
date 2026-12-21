@@ -54,14 +54,14 @@ posts they wrote themselves, emails to customers or their team, a bio,
 anything that sounds like them on a good day. Explain why in one line: people
 describe their voice aspirationally; samples show the real one.
 
-For a founder with a deep post history, also mention LinkedIn's own export,
-which is compliant because the platform provides it: on LinkedIn desktop,
-from the Me menu, under Data privacy, choose "Get a copy of your data", tick
-**Shares**, and request the archive. LinkedIn usually emails the archive
-within minutes, and it contains every post they've written (Shares.csv); they
-can paste their favorites from it. This is the honest answer to "isn't there a
-faster way than copy-paste": offer it instead of, never alongside, any
-scraping tool.
+For a founder with a deep post history, also mention LinkedIn's own data
+export, which is compliant because the platform provides it. LinkedIn lets
+every member ask for a copy of their own data, and the part named Shares
+holds every post they've written. It usually arrives by email within
+minutes, and they can paste their favorites from it. If they ask where to
+find it, tell them it sits under LinkedIn's data privacy options. This is
+the honest answer to "isn't there a faster way than copy-paste": offer it
+instead of, never alongside, any scraping tool.
 
 If they have nothing to paste (or nothing they like), run this interview
 instead. Send all six questions in ONE message so a busy founder answers once:
@@ -224,8 +224,8 @@ and these two files are the pack's foundation. Then give a 5-line
 summary of the voice: the essence someone would need to imitate them. Tell the user plainly that these two files are theirs to keep and are
 how every other skill in this pack sounds like them: the skills look for
 them in the working folder, and in a fresh session or another app the user
-can drop the files in or simply paste their contents and everything still
-works. Say it once, concretely; a founder who loses these files loses the
+can bring the files along or simply paste their contents and everything
+still works. Say it once, concretely; a founder who loses these files loses the
 voice, and "it forgot me" is usually a missing file, not a broken skill.
 Refresh the files when positioning changes.
 
