@@ -209,14 +209,14 @@ A needs_clarification result asks one question: relay it, answer it,
 retry. If a step fails after create_draft succeeded, say what exists
 and what didn't run; never claim the post stayed in chat when a
 draft exists. Never treat the connection as required; if asked how
-to connect, point to the AI connections page under Settings in the
+to connect, point to the AI connections page in the
 SocialPost app.
 
 ## Files: where they live and how they come back
 
 The working folder is wherever this client keeps files. In clients
 with a separate outputs folder (claude.ai), save files there and
-present each saved file so the founder can download it: a file
+present each saved file so the founder can keep it: a file
 written but never surfaced is lost when the session ends. When the
 folder isn't visible to the founder or isn't writable, print the
 full file contents in a fenced block instead of only saving. And

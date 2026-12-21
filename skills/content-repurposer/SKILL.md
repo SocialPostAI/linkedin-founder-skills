@@ -228,7 +228,7 @@ your reply; the reader gets the clean posts, not the process.
 
 The working folder is wherever this client keeps files. In clients
 with a separate outputs folder (claude.ai), save files there and
-present each saved file so the founder can download it: a file
+present each saved file so the founder can keep it: a file
 written but never surfaced is lost when the session ends. When the
 folder isn't visible to the founder or isn't writable, print the
 full file contents in a fenced block instead of only saving. And

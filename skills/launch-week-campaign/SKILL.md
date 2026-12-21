@@ -209,7 +209,7 @@ state summary: what is drafted, what is scheduled and when, what is
 held for the embargo, what awaits approval. A needs_clarification
 result asks one question: relay it, answer it, retry. Never treat
 the connection as required or suggest connecting mid-task; if asked
-how, point to the AI connections page under Settings in the
+how, point to the AI connections page in the
 SocialPost app. If a step fails after a draft exists, say what
 exists and what didn't run.
 
@@ -229,7 +229,7 @@ to them; offer to draft the ask.
 
 The working folder is wherever this client keeps files. In clients
 with a separate outputs folder (claude.ai), save files there and
-present each saved file so the founder can download it: a file
+present each saved file so the founder can keep it: a file
 written but never surfaced is lost when the session ends. When the
 folder isn't visible to the founder or isn't writable, print the
 full file contents in a fenced block instead of only saving. And

@@ -13,7 +13,7 @@ A skill is a small instruction file that teaches Claude to do one job well, the 
 5. **first-week-starter-kit** turns a brand-new start into a shipped first week: three complementary posts in your voice (your point of view, your buyer's problem, your proof) on a day-by-day plan.
 6. **thirty-day-content-calendar** turns pillars and topics into a dated month with a `calendar.csv` you can import anywhere.
 7. **weekly-queue-refill** is the weekly session that ends with next week scheduled: check the runway, draft 3 to 5 posts from your topic bank, flag the one or two that earn a visual.
-8. **linkedin-post-creator** drafts one post at a time in your voice: three hook options, the full post, nothing invented on your behalf.
+8. **linkedin-post-creator** drafts one post at a time in your voice: three opening options, the full post, nothing invented on your behalf.
 9. **before-you-post-review** scores the draft you're hesitating over on six dimensions with quoted evidence, gives at most two fixes, and ends with a plain verdict: publish, fix then publish, or rethink.
 10. **objection-of-the-week** turns one real objection from this week's sales conversations into next week's post, and keeps a running objections log so nothing a buyer says goes to waste.
 11. **content-repurposer** turns one blog post, transcript, or newsletter into a week of standalone LinkedIn posts, plus native re-cuts for one more platform.
@@ -29,58 +29,19 @@ Each skill works on its own. Run in order, they pass files to each other through
 
 The files they make (`voice.md`, `about.md`, `strategy.md`, `topic-bank.md`, `calendar.csv`, and the running logs some skills keep, like `objections-log.md` and `pipeline-notes.md`) live in that folder and are yours to keep. A new session or a different app finds them again when the folder travels with you, and pasting a file's contents works exactly as well; if a skill can't find one, it says so and tells you how to bring it back. On claude.ai, where there is no folder you can open, the skills print and present their files so you can download or copy them; keep `voice.md` and `about.md` especially, and paste them into your next session to pick up where you left off. Worth knowing before you start: half the skills need something only you have before they can work well: real writing samples for the voice profile, your profile text and posts for the audit, a piece you already wrote for the repurposer, your analytics export for the review. Each asks for exactly what it needs in one message, and anything only you know shows up in output as a [bracketed slot] on purpose.
 
-## Install
+## How to get the skills
 
-### Claude Code, one command
+### Claude Code
 
-This repo is a Claude Code plugin marketplace. Inside Claude Code, run:
+This repo is a Claude Code plugin marketplace. In Claude Code's plugin manager, add `SocialPostAI/linkedin-founder-skills` as a marketplace, then choose the `socialpost-skill-pack` plugin.
 
-```
-/plugin marketplace add SocialPostAI/linkedin-founder-skills
-```
+That adds all eighteen skills and registers the SocialPost connector (`https://app.socialpost.ai/api/mcp`). The connector does nothing until you sign in to SocialPost through it, and every skill works without it. Updates arrive when you refresh the marketplace.
 
-then:
-
-```
-/plugin install socialpost-skill-pack@socialpost-skills
-```
-
-That installs all eighteen skills and registers the SocialPost connector (`https://app.socialpost.ai/api/mcp`). The connector does nothing until you sign in to SocialPost through it, and every skill works without it. Updates arrive with `/plugin marketplace update socialpost-skills`.
-
-### Claude Code, manual
-
-Copy any skill's folder into `~/.claude/skills/` to install it for every project, or into a project's `.claude/skills/` for that project only:
-
-```bash
-mkdir -p ~/.claude/skills/founder-voice-profile && curl -fsSL https://raw.githubusercontent.com/SocialPostAI/linkedin-founder-skills/main/skills/founder-voice-profile/SKILL.md -o ~/.claude/skills/founder-voice-profile/SKILL.md
-```
-
-Swap the skill name for any of the eighteen. Skills are plain instructions in a text file; nothing executes on your machine.
+To use one skill on its own, copy its folder from `skills/` into your personal or project skills folder. Skills are plain instructions in a text file; nothing executes on your machine.
 
 ### Claude.ai (web and desktop)
 
-Each skill ships as a one-file download on the [latest release](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest). Grab the `.skill` file you want, then in Claude open Settings, go to Capabilities, find Skills, and upload it. A `.skill` file is a standard ZIP archive; if the upload dialog only accepts `.zip`, rename it and it works as is. Skills on claude.ai need a paid plan with code execution enabled. Install all eighteen: the skills route requests to each other by name, and a missing one silently breaks the asks it owns.
-
-| Skill | Download |
-|-------|----------|
-| founder-voice-profile | [founder-voice-profile.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/founder-voice-profile.skill) |
-| social-strategy-90-day | [social-strategy-90-day.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/social-strategy-90-day.skill) |
-| content-pillar-planner | [content-pillar-planner.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/content-pillar-planner.skill) |
-| linkedin-presence-audit | [linkedin-presence-audit.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/linkedin-presence-audit.skill) |
-| first-week-starter-kit | [first-week-starter-kit.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/first-week-starter-kit.skill) |
-| thirty-day-content-calendar | [thirty-day-content-calendar.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/thirty-day-content-calendar.skill) |
-| weekly-queue-refill | [weekly-queue-refill.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/weekly-queue-refill.skill) |
-| linkedin-post-creator | [linkedin-post-creator.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/linkedin-post-creator.skill) |
-| before-you-post-review | [before-you-post-review.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/before-you-post-review.skill) |
-| objection-of-the-week | [objection-of-the-week.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/objection-of-the-week.skill) |
-| content-repurposer | [content-repurposer.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/content-repurposer.skill) |
-| carousel-and-visual-brief | [carousel-and-visual-brief.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/carousel-and-visual-brief.skill) |
-| finished-post-publisher | [finished-post-publisher.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/finished-post-publisher.skill) |
-| queue-visual-upgrade | [queue-visual-upgrade.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/queue-visual-upgrade.skill) |
-| launch-week-campaign | [launch-week-campaign.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/launch-week-campaign.skill) |
-| engagement-comment-coach | [engagement-comment-coach.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/engagement-comment-coach.skill) |
-| comments-to-pipeline | [comments-to-pipeline.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/comments-to-pipeline.skill) |
-| social-analytics-review | [social-analytics-review.skill](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest/download/social-analytics-review.skill) |
+Each skill ships as one `.skill` file on the [latest release](https://github.com/SocialPostAI/linkedin-founder-skills/releases/latest). Take the one you want, then in Claude find Skills under Capabilities and upload it. A `.skill` file is a standard ZIP archive; if the upload dialog only accepts `.zip`, rename it and it works as is. Skills on claude.ai need a paid plan with code execution enabled. Add all eighteen: the skills route requests to each other by name, and a missing one silently breaks the asks it owns.
 
 ## Principles
 
